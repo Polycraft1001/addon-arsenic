@@ -1,0 +1,34 @@
+{
+  "id": "noel",
+  "name": "Noël",
+  "description": "Addons de Noël purement visuels : neige, aurore, traîneau, sapin, bonnet...",
+  "icon": "minecraft:snowball",
+  "autoInstall": false,
+  "addons": {
+    "NoelLib": "Outils partagés du pack (couleurs, particules, dessin). Ne fait rien seul.",
+    "Snowfall": "Des flocons tombent autour de la caméra.",
+    "Aurora": "Aurore boréale verte et violette dans le ciel de nuit, sans éclaircir le monde.",
+    "SantaSleigh": "Le traîneau du Père Noël traverse le ciel de temps en temps, avec une traînée dorée.",
+    "GhostTree": "Un sapin décoratif côté client, avec boules et guirlande clignotantes.",
+    "SantaHat": "Un bonnet de Père Noël sur votre tête (3e personne).",
+    "Scarf": "Une écharpe rayée qui flotte derrière vous selon votre vitesse (3e personne).",
+    "SparkleTrail": "Des paillettes derrière vous quand vous sprintez.",
+    "Footprints": "Vos traces de pas au sol, qui s'estompent.",
+    "Companion": "Un petit bonhomme de neige ou un renne qui flotte à côté de vous.",
+    "CandyCane": "Un sucre d'orge accroché dans votre dos (3e personne).",
+    "SnowBurst": "Une gerbe de flocons ou de confettis devant votre caméra quand vous frappez. Aucun effet sur le combat."
+  },
+  "requires": {
+    "Snowfall": ["NoelLib"],
+    "Aurora": ["NoelLib"],
+    "SantaSleigh": ["NoelLib"],
+    "GhostTree": ["NoelLib"],
+    "SantaHat": ["NoelLib"],
+    "Scarf": ["NoelLib"],
+    "SparkleTrail": ["NoelLib"],
+    "Footprints": ["NoelLib"],
+    "Companion": ["NoelLib"],
+    "CandyCane": ["NoelLib"],
+    "SnowBurst": ["NoelLib"]
+  }
+}
