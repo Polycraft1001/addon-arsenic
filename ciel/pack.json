@@ -1,0 +1,18 @@
+{
+  "id": "ciel",
+  "name": "Ciel",
+  "description": "Décors de ciel purement visuels : planète à anneaux, lunes, nébuleuse, volées d'oiseaux.",
+  "icon": "minecraft:nether_star",
+  "autoInstall": false,
+  "addons": {
+    "SkyLib": "Outils partagés du pack Ciel (couleurs, repères du ciel, état OpenGL). Ne fait rien seul.",
+    "Planets": "Une planète à anneaux et deux lunes dans le ciel de nuit.",
+    "Nebula": "Des nuages de nébuleuse colorés, très peu opaques, dans le ciel de nuit.",
+    "BirdFlock": "De temps en temps, une volée d'oiseaux en V traverse le ciel de jour."
+  },
+  "requires": {
+    "Planets": ["SkyLib"],
+    "Nebula": ["SkyLib"],
+    "BirdFlock": ["SkyLib"]
+  }
+}

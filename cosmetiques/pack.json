@@ -1,0 +1,10 @@
+{
+  "id": "cosmetiques",
+  "name": "Cosmétiques",
+  "description": "Accessoires purement visuels pour votre propre joueur.",
+  "icon": "minecraft:feather",
+  "autoInstall": false,
+  "addons": {
+    "ParticleCape": "Une cape faite de particules qui suit vos mouvements (3e personne)."
+  }
+}
