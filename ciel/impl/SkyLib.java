@@ -5,6 +5,8 @@ import arsenic.module.ModuleTier;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL11;
 
+import java.util.Random;
+
 /**
  * Bibliothèque partagée du pack Ciel. Le module lui-même ne fait rien (caché, aucun listener).
  *
@@ -42,6 +44,31 @@ public class SkyLib extends Module {
 
     public static double[] cross(double[] a, double[] b) {
         return new double[]{a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]};
+    }
+
+    public static double dot(double[] a, double[] b) {
+        return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    }
+
+    public static double[] scale(double[] v, double k) {
+        return new double[]{v[0] * k, v[1] * k, v[2] * k};
+    }
+
+    /** a + b * k */
+    public static double[] add(double[] a, double[] b, double k) {
+        return new double[]{a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k};
+    }
+
+    /** Point c + a*x + b*y (sans l'émettre). */
+    public static double[] offset(double[] c, double[] a, double[] b, double x, double y) {
+        return new double[]{c[0] + a[0] * x + b[0] * y, c[1] + a[1] * x + b[1] * y, c[2] + a[2] * x + b[2] * y};
+    }
+
+    /** Direction aléatoire uniforme sur la sphère. */
+    public static double[] randomDir(Random r) {
+        double y = r.nextDouble() * 2 - 1, phi = r.nextDouble() * Math.PI * 2;
+        double rxy = Math.sqrt(Math.max(0, 1 - y * y));
+        return new double[]{Math.cos(phi) * rxy, y, Math.sin(phi) * rxy};
     }
 
     // ---------- Couleurs (ARGB) ----------
@@ -135,6 +162,56 @@ public class SkyLib extends Module {
     /** Émet le sommet c + a*x + b*y. */
     public static void emit(double[] c, double[] a, double[] b, double x, double y) {
         GL11.glVertex3d(c[0] + a[0] * x + b[0] * y, c[1] + a[1] * x + b[1] * y, c[2] + a[2] * x + b[2] * y);
+    }
+
+    /** Émet les 4 sommets d'un rectangle centré en c (à utiliser entre glBegin(GL_QUADS) et glEnd()). */
+    public static void quad(double[] c, double[] a, double[] b, double hw, double hh) {
+        emit(c, a, b, -hw, -hh);
+        emit(c, a, b, hw, -hh);
+        emit(c, a, b, hw, hh);
+        emit(c, a, b, -hw, hh);
+    }
+
+    /** Disque doux : couleur col avec l'alpha a au centre, totalement transparent au bord. Fait son propre glBegin. */
+    public static void softDisc(double[] c, double[] a, double[] b, double rad, int col, float alphaCentre) {
+        if (alphaCentre <= 0.003f) return;
+        final int seg = 24;
+        GL11.glBegin(GL11.GL_TRIANGLE_FAN);
+        color(alpha(col, alphaCentre));
+        emit(c, a, b, 0, 0);
+        color(alpha(col, 0f));
+        for (int j = 0; j <= seg; j++) {
+            double ang = 2 * Math.PI * j / seg;
+            emit(c, a, b, Math.cos(ang) * rad, Math.sin(ang) * rad);
+        }
+        GL11.glEnd();
+    }
+
+    // ---------- Sphère céleste qui tourne avec le soleil ----------
+    /** Angle du ciel (0..1) comme la vanilla. */
+    public static float celestialAngle(float pt) {
+        return game().theWorld == null ? 0f : game().theWorld.getCelestialAngle(pt);
+    }
+
+    /**
+     * Tourne une direction du repère « étoiles » exactement comme la vanilla tourne le soleil et les étoiles
+     * (rotation de -90° sur Y puis de angle*360° sur X). Le point (0, 1, 0) donne la position du soleil.
+     */
+    public static double[] celestial(double[] v, float angle) {
+        double th = angle * Math.PI * 2.0, s = Math.sin(th), c = Math.cos(th);
+        double y = v[1] * c - v[2] * s;
+        double z = v[1] * s + v[2] * c;
+        return new double[]{-z, y, v[0]};
+    }
+
+    /** Direction unitaire du soleil. */
+    public static double[] sunDir(float pt) {
+        return celestial(new double[]{0, 1, 0}, celestialAngle(pt));
+    }
+
+    /** 0 sous l'horizon, 1 un peu au-dessus : évite que les objets « tournants » coupent net à l'horizon. */
+    public static float horizonFade(double y) {
+        return clamp01((float) ((y + 0.04) / 0.18));
     }
 
     // ---------- Monde (lecture seule) ----------

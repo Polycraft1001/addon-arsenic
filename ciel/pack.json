@@ -1,16 +1,26 @@
 {
   "id": "ciel",
   "name": "Ciel",
-  "description": "Décors de ciel purement visuels : planète à anneaux, lunes, nébuleuse, volées d'oiseaux.",
+  "description": "Décors de ciel purement visuels : ciel étoilé et Voie lactée, étoiles filantes, galaxie spirale, comète, trou noir, planète à anneaux, nébuleuse, volées d'oiseaux.",
   "icon": "minecraft:nether_star",
   "autoInstall": false,
   "addons": {
     "SkyLib": "Outils partagés du pack Ciel (couleurs, repères du ciel, état OpenGL). Ne fait rien seul.",
+    "StarField": "Des milliers d'étoiles colorées qui scintillent, avec une Voie lactée, qui tournent avec le ciel.",
+    "ShootingStars": "Étoiles filantes, bolides colorés et pluies de météores (bouton pour en lancer une).",
+    "Galaxy": "Une immense galaxie spirale qui tourne lentement dans le ciel de nuit.",
+    "Comet": "Une grande comète à double queue, toujours tournée à l'opposé du soleil.",
+    "BlackHole": "Un trou noir avec disque d'accrétion tournant, façon Interstellar.",
     "Planets": "Une planète à anneaux et deux lunes dans le ciel de nuit.",
     "Nebula": "Des nuages de nébuleuse colorés, très peu opaques, dans le ciel de nuit.",
     "BirdFlock": "De temps en temps, une volée d'oiseaux en V traverse le ciel de jour."
   },
   "requires": {
+    "StarField": ["SkyLib"],
+    "ShootingStars": ["SkyLib"],
+    "Galaxy": ["SkyLib"],
+    "Comet": ["SkyLib"],
+    "BlackHole": ["SkyLib"],
     "Planets": ["SkyLib"],
     "Nebula": ["SkyLib"],
     "BirdFlock": ["SkyLib"]

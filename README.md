@@ -6,7 +6,7 @@ Rien qui aide à jouer, rien qui parle au serveur.
 | Pack | Dossier | Contenu |
 |---|---|---|
 | 🎄 **Noël** | `noel/` | 11 addons : neige, aurore, traîneau, sapin, bonnet, écharpe… |
-| 🌌 **Ciel** | `ciel/` | 3 addons : planète à anneaux et lunes, nébuleuse, volées d'oiseaux |
+| 🌌 **Ciel** | `ciel/` | 8 addons : ciel étoilé et Voie lactée, étoiles filantes, galaxie, comète, trou noir, planète à anneaux, nébuleuse, oiseaux |
 | ✨ **Cosmétiques** | `cosmetiques/` | 1 addon : cape en particules |
 
 Chaque pack est indépendant : vous pouvez installer seulement ceux que vous voulez.
@@ -33,11 +33,18 @@ Chaque pack est indépendant : vous pouvez installer seulement ceux que vous vou
 
 | Addon | Ce qu'il fait |
 |---|---|
+| **StarField** | Jusqu'à 4000 étoiles de tailles et de couleurs variées (blanches, bleues, jaunes, orangées) qui scintillent, quelques étoiles très brillantes avec des éclats en croix, et une Voie lactée (nuages doux + bandes de poussière sombres). Le tout tourne avec le ciel comme les étoiles vanilla. |
+| **ShootingStars** | Des étoiles filantes avec une traînée dégradée et des étincelles, de rares bolides colorés (vert, orange, violet), et un bouton « Pluie de météores » : pendant 20 s, des dizaines d'étoiles filantes partent d'un même point du ciel. |
+| **Galaxy** | Une immense galaxie spirale (bulbe lumineux, bras faits de milliers d'étoiles, halo, petites nébuleuses roses) qui tourne lentement. Taille, position, inclinaison, orientation, nombre de bras et couleurs réglables. |
+| **Comet** | Une grande comète : noyau, chevelure, queue d'ions bleue avec des filaments et queue de poussière dorée courbée. Les queues pointent toujours à l'opposé du soleil. |
+| **BlackHole** | Un trou noir façon *Interstellar* : ombre noire, anneau de photons, disque d'accrétion qui tourne (plus brillant du côté qui vient vers vous) et halo de lumière déviée au-dessus et en dessous. |
 | **Planets** | Une planète à anneaux (taille, position, couleur, ouverture et rotation des anneaux réglables) et deux petites lunes qui tournent lentement autour. |
 | **Nebula** | Des nuages de nébuleuse à deux couleurs, très peu opaques, avec une lente dérive. La « graine » change leur disposition. |
 | **BirdFlock** | De temps en temps, une volée d'oiseaux en V traverse le ciel de jour en battant des ailes (bouton « Lancer une volée » pour en voir une tout de suite). |
 
 `SkyLib` est le module caché qui contient les outils partagés du pack. Comme pour le ciel vanilla, ces effets ne s'affichent qu'avec une distance de rendu d'au moins 4 chunks.
+
+💡 Combo conseillé pour un ciel de nuit spectaculaire : **StarField** + **Galaxy** + **ShootingStars** (+ **Aurora** du pack Noël).
 
 ## ✨ Pack « Cosmétiques »
 
@@ -62,7 +69,8 @@ addon-arsenic/
 │              Scarf, SparkleTrail, Footprints, Companion, CandyCane, SnowBurst (.java)
 ├── ciel/
 │   ├── pack.json
-│   └── impl/  SkyLib, Planets, Nebula, BirdFlock (.java)
+│   └── impl/  SkyLib, StarField, ShootingStars, Galaxy, Comet, BlackHole,
+│              Planets, Nebula, BirdFlock (.java)
 └── cosmetiques/
     ├── pack.json
     └── impl/  ParticleCape.java
@@ -77,7 +85,7 @@ Tous les addons de ce dépôt respectent ces règles :
 - **Aucune interaction avec le serveur** : pas d'`EventPacket`, aucun paquet envoyé, modifié ou bloqué (y compris `S03` / l'heure du monde), pas de `LagManager`.
 - **Aucune aide au jeu** : pas d'`EventSilentRotation`, pas d'`EventMovementInput`, pas de `PlayerUtils.click()`, aucun clic d'inventaire, aucune modification du timing ou de l'animation des coups.
 - **Rien sur les autres joueurs ou entités** : tout ce qui est dessiné sur un joueur l'est uniquement sur **vous** (pas de risque d'ESP). `SnowBurst` utilise `EventAttack` seulement pour savoir *quand* vous frappez ; la gerbe apparaît devant votre caméra, jamais sur la cible.
-- **Le monde n'est jamais éclairci** : pas de vision de nuit déguisée. Les effets de ciel (aurore, planète, nébuleuse) utilisent une transparence normale (jamais additive), une opacité limitée, et sont dessinés derrière le relief.
+- **Le monde n'est jamais éclairci** : pas de vision de nuit déguisée. Les effets de ciel (étoiles, galaxie, comète, trou noir, aurore, planète, nébuleuse) utilisent une transparence normale (jamais additive), une opacité limitée, et sont dessinés derrière le relief.
 - **Le brouillard n'est pas modifié** : ni sa distance, ni sa densité. Les effets dessinés dans le ciel désactivent seulement le brouillard le temps de leur propre dessin (comme la vanilla le fait pour les étoiles), puis l'état est restauré.
 - **Test de profondeur toujours activé** : rien ne se voit à travers les murs.
 - **Aucun élément de HUD.**
